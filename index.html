@@ -48,7 +48,7 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: calc(1.2rem + env(safe-area-inset-top, 0px)) 2rem calc(2.6rem + env(safe-area-inset-bottom, 0px));
+        padding: calc(2.4rem + env(safe-area-inset-top, 0px)) 2rem calc(2.6rem + env(safe-area-inset-bottom, 0px));
         background: linear-gradient(180deg, #165e8a 0%, #26789f 48%, #4ea0be 100%);
         color: #ffffff;
         transition: opacity 0.25s ease, transform 0.25s ease;
@@ -60,17 +60,8 @@
         transform: scale(0.97);
     }
 
-    .status-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 1.35rem;
-        font-weight: 500;
-        opacity: 0.95;
-    }
-
     .widget-area {
-        margin-top: 4.5rem;
+        margin-top: 5.5rem;
         text-align: center;
     }
 
@@ -160,7 +151,6 @@
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
-    /* Biểu tượng màu vàng: 员工码 */
     .icon-qr {
         background: linear-gradient(180deg, #ffca3a 0%, #f5a623 100%);
         color: #ffffff;
@@ -221,6 +211,72 @@
         background: linear-gradient(180deg, #8e97a4 0%, #68707c 100%);
         font-size: 3.4rem;
         color: #ffffff;
+    }
+
+    /* ================= MÀN HÌNH CHỜ CHUYỂN TIẾP (2 GIÂY) ================= */
+    .loading-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 15;
+        background: #ffffff;
+        display: none;
+    }
+
+    .loading-screen.active {
+        display: block;
+    }
+
+    .top-mini-badge {
+        position: absolute;
+        top: calc(1.6rem + env(safe-area-inset-top, 0px));
+        left: 1.6rem;
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 0.55rem;
+        background: linear-gradient(135deg, #2979ff 0%, #5e35b1 55%, #ec407a 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .top-mini-badge::before {
+        content: "";
+        width: 1.1rem;
+        height: 1.1rem;
+        border: 1.8px solid #ffffff;
+        border-radius: 0.25rem;
+    }
+
+    .center-spinner-wrap {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 5.4rem;
+        height: 5.4rem;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .spinner-ring {
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 50%;
+        border: 2.6px solid transparent;
+        border-top-color: #2962ff;
+        border-right-color: #2962ff;
+        animation: spinRing 0.75s linear infinite;
+    }
+
+    @keyframes spinRing {
+        to {
+            transform: rotate(360deg);
+        }
     }
 
     /* ================= MÀN HÌNH 2: EMPLOYEE QR PASS ================= */
@@ -366,11 +422,6 @@
 
 <!-- Màn hình đầu tiên khi mở app -->
 <section class="home-screen" id="homeScreen">
-    <div class="status-bar">
-        <span id="statusClock">08:20</span>
-        <span>5G &nbsp; 25%</span>
-    </div>
-
     <div class="widget-area">
         <div class="workspace-label">My workspace</div>
         <div class="clock-widget">
@@ -389,7 +440,6 @@
         </div>
 
         <div class="dock-row">
-            <!-- Biểu tượng màu vàng: bấm để vào giao diện thẻ QR -->
             <div class="dock-item" id="openQrAppBtn" role="button" aria-label="员工码">
                 <div class="app-icon icon-qr">
                     <div class="qr-glyph">
@@ -411,6 +461,14 @@
                 <div class="app-icon icon-gear">⚙</div>
             </div>
         </div>
+    </div>
+</section>
+
+<!-- Màn hình chờ chuyển tiếp 2 giây -->
+<section class="loading-screen" id="loadingScreen" aria-hidden="true">
+    <div class="top-mini-badge"></div>
+    <div class="center-spinner-wrap">
+        <div class="spinner-ring"></div>
     </div>
 </section>
 
@@ -448,15 +506,15 @@
 <script>
     const pad = (n) => String(n).padStart(2, "0");
 
-    /* ---------- Chuyển đổi màn hình đầu <-> giao diện thẻ QR ---------- */
+    /* ---------- Chuyển đổi màn hình đầu -> loading 2s -> giao diện thẻ QR ---------- */
     const homeScreen = document.getElementById("homeScreen");
+    const loadingScreen = document.getElementById("loadingScreen");
     const openQrAppBtn = document.getElementById("openQrAppBtn");
+    let isTransitioningToQr = false;
 
     function updateHomeClock() {
         const now = new Date();
-        const hh = pad(now.getHours());
         const mm = pad(now.getMinutes());
-        document.getElementById("statusClock").textContent = `${hh}:${mm}`;
         document.getElementById("widgetClock").textContent = `${now.getHours()}:${mm}`;
         document.getElementById("widgetDate").textContent = `tháng ${now.getMonth() + 1} ${now.getDate()}日`;
 
@@ -468,7 +526,16 @@
     setInterval(updateHomeClock, 1000);
 
     openQrAppBtn.addEventListener("click", () => {
+        if (isTransitioningToQr) return;
+        isTransitioningToQr = true;
+
+        loadingScreen.classList.add("active");
         homeScreen.classList.add("hidden");
+
+        setTimeout(() => {
+            loadingScreen.classList.remove("active");
+            isTransitioningToQr = false;
+        }, 2000);
     });
 
     /* ---------- Quản lý danh sách hình QR: qr1.png đến qr6.png ---------- */
@@ -551,6 +618,8 @@
         if (tapCount === 3) {
             tapCount = 0;
             if (confirm("Xác nhận thoát ứng dụng?")) {
+                loadingScreen.classList.remove("active");
+                isTransitioningToQr = false;
                 homeScreen.classList.remove("hidden");
             }
         }
