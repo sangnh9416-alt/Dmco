@@ -40,17 +40,16 @@
         touch-action: none;
     }
 
-    /* ================= MÀN HÌNH 1: LAUNCHER / HOME ================= */
+    /* ================= MÀN HÌNH 1: DÙNG ẢNH 2481.jpg LÀM GIAO DIỆN ================= */
     .home-screen {
         position: fixed;
         inset: 0;
         z-index: 20;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: calc(2.4rem + env(safe-area-inset-top, 0px)) 2rem calc(2.6rem + env(safe-area-inset-bottom, 0px));
-        background: linear-gradient(180deg, #165e8a 0%, #26789f 48%, #4ea0be 100%);
-        color: #ffffff;
+        background-color: #165e8a;
+        background-image: url('2481.jpg');
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
         transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
@@ -60,157 +59,14 @@
         transform: scale(0.97);
     }
 
-    .widget-area {
-        margin-top: 5.5rem;
-        text-align: center;
-    }
-
-    .workspace-label {
-        font-size: 1.5rem;
-        font-weight: 400;
-        margin-bottom: 1.6rem;
-        opacity: 0.92;
-    }
-
-    .clock-widget {
-        width: 34rem;
-        max-width: 100%;
-        margin: 0 auto;
-        padding: 2rem 2.2rem;
-        border-radius: 2.2rem;
-        background: rgba(255, 255, 255, 0.22);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 2rem;
-    }
-
-    .clock-big {
-        font-size: 6.4rem;
-        font-weight: 300;
-        line-height: 1;
-        letter-spacing: -0.05rem;
-        font-variant-numeric: tabular-nums;
-    }
-
-    .date-side {
-        text-align: left;
-        font-size: 1.7rem;
-        line-height: 1.35;
-        font-weight: 400;
-    }
-
-    .dock-area {
-        margin-top: auto;
-    }
-
-    .page-dots {
-        display: flex;
-        justify-content: center;
-        gap: 0.8rem;
-        margin-bottom: 2rem;
-    }
-
-    .page-dots span {
-        width: 0.7rem;
-        height: 0.7rem;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.45);
-    }
-
-    .page-dots span.active {
-        background: #ffffff;
-    }
-
-    .dock-row {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1.6rem;
-        align-items: start;
-        justify-items: center;
-    }
-
-    .dock-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.6rem;
+    /* Vùng bấm vào biểu tượng màu vàng "员工码" ở góc dưới bên trái của ảnh 2481.jpg */
+    .yellow-icon-hotspot {
+        position: absolute;
+        left: 6.2%;
+        bottom: 5.8%;
+        width: 17.5%;
+        height: 11.5%;
         cursor: pointer;
-    }
-
-    .app-icon {
-        width: 5.8rem;
-        height: 5.8rem;
-        border-radius: 1.4rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-    }
-
-    .icon-qr {
-        background: linear-gradient(180deg, #ffca3a 0%, #f5a623 100%);
-        color: #ffffff;
-        padding: 0.5rem;
-    }
-
-    .qr-glyph {
-        width: 3.1rem;
-        height: 3.1rem;
-        border: 2.5px solid #ffffff;
-        border-radius: 0.45rem;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.35rem;
-        padding: 0.35rem;
-    }
-
-    .qr-glyph i {
-        display: block;
-        border: 2px solid #ffffff;
-        border-radius: 0.15rem;
-    }
-
-    .icon-qr-label {
-        margin-top: 0.15rem;
-        font-size: 0.95rem;
-        font-weight: 600;
-        line-height: 1;
-        letter-spacing: 0.04rem;
-    }
-
-    .icon-msg {
-        background: linear-gradient(180deg, #4ce09a 0%, #27b874 100%);
-    }
-
-    .icon-msg::before {
-        content: "";
-        width: 2.8rem;
-        height: 2.2rem;
-        border-radius: 0.45rem;
-        background: #ffffff;
-    }
-
-    .icon-bag {
-        background: linear-gradient(180deg, #549df7 0%, #2d76dc 100%);
-    }
-
-    .icon-bag::before {
-        content: "";
-        width: 2.4rem;
-        height: 2rem;
-        border: 2.5px solid #ffffff;
-        border-top: none;
-        border-radius: 0 0 0.4rem 0.4rem;
-    }
-
-    .icon-gear {
-        background: linear-gradient(180deg, #8e97a4 0%, #68707c 100%);
-        font-size: 3.4rem;
-        color: #ffffff;
     }
 
     /* ================= MÀN HÌNH CHỜ CHUYỂN TIẾP (2 GIÂY) ================= */
@@ -420,48 +276,9 @@
 </head>
 <body>
 
-<!-- Màn hình đầu tiên khi mở app -->
-<section class="home-screen" id="homeScreen">
-    <div class="widget-area">
-        <div class="workspace-label">My workspace</div>
-        <div class="clock-widget">
-            <div class="clock-big" id="widgetClock">8:20</div>
-            <div class="date-side">
-                <div id="widgetDate">tháng 11 21日</div>
-                <div id="widgetWeekday">Thứ Bảy</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="dock-area">
-        <div class="page-dots">
-            <span></span>
-            <span class="active"></span>
-        </div>
-
-        <div class="dock-row">
-            <div class="dock-item" id="openQrAppBtn" role="button" aria-label="员工码">
-                <div class="app-icon icon-qr">
-                    <div class="qr-glyph">
-                        <i></i><i></i><i></i><i></i>
-                    </div>
-                    <span class="icon-qr-label">员工码</span>
-                </div>
-            </div>
-
-            <div class="dock-item" aria-hidden="true">
-                <div class="app-icon icon-msg"></div>
-            </div>
-
-            <div class="dock-item" aria-hidden="true">
-                <div class="app-icon icon-bag"></div>
-            </div>
-
-            <div class="dock-item" aria-hidden="true">
-                <div class="app-icon icon-gear">⚙</div>
-            </div>
-        </div>
-    </div>
+<!-- Màn hình 1: Ảnh 2481.jpg -->
+<section class="home-screen" id="homeScreen" aria-label="Màn hình 1">
+    <div class="yellow-icon-hotspot" id="openQrAppBtn" role="button" aria-label="员工码"></div>
 </section>
 
 <!-- Màn hình chờ chuyển tiếp 2 giây -->
@@ -506,24 +323,11 @@
 <script>
     const pad = (n) => String(n).padStart(2, "0");
 
-    /* ---------- Chuyển đổi màn hình đầu -> loading 2s -> giao diện thẻ QR ---------- */
+    /* ---------- Chuyển đổi màn hình 1 -> loading 2s -> giao diện thẻ QR ---------- */
     const homeScreen = document.getElementById("homeScreen");
     const loadingScreen = document.getElementById("loadingScreen");
     const openQrAppBtn = document.getElementById("openQrAppBtn");
     let isTransitioningToQr = false;
-
-    function updateHomeClock() {
-        const now = new Date();
-        const mm = pad(now.getMinutes());
-        document.getElementById("widgetClock").textContent = `${now.getHours()}:${mm}`;
-        document.getElementById("widgetDate").textContent = `tháng ${now.getMonth() + 1} ${now.getDate()}日`;
-
-        const weekdays = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
-        document.getElementById("widgetWeekday").textContent = weekdays[now.getDay()];
-    }
-
-    updateHomeClock();
-    setInterval(updateHomeClock, 1000);
 
     openQrAppBtn.addEventListener("click", () => {
         if (isTransitioningToQr) return;
